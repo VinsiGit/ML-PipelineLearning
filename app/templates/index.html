@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Color Adjustment - PyAV</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='styles.css') }}" />
+    <script src="{{ url_for('static', path='index.js') }}" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <div class="video-section">
+        <h1>Live Color Adjustment (PyAV)</h1>
+        <img src="/video_feed" class="video-stream" alt="Live Video Feed" />
+      </div>
+
+      <div class="controls-panel">
+        <h2>RGB Controls</h2>
+
+        <div class="info-panel">
+          <div>RGB: <span id="rgb-display">[0.00, 0.00, 0.00]</span></div>
+        </div>
+
+        <div class="slider-group">
+          <label for="red-slider">🔴 Red Channel</label>
+          <input
+            type="range"
+            id="red-slider"
+            class="slider red-slider"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0"
+          />
+          <div class="value-display" id="red-value">1.00</div>
+        </div>
+
+        <div class="slider-group">
+          <label for="green-slider">🟢 Green Channel</label>
+          <input
+            type="range"
+            id="green-slider"
+            class="slider green-slider"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0"
+          />
+          <div class="value-display" id="green-value">0.00</div>
+        </div>
+
+        <div class="slider-group">
+          <label for="blue-slider">🔵 Blue Channel</label>
+          <input
+            type="range"
+            id="blue-slider"
+            class="slider blue-slider"
+            min="0"
+            max="1"
+            step="0.01"
+            value="0"
+          />
+          <div class="value-display" id="blue-value">0.00</div>
+        </div>
+
+        <div class="preset-buttons">
+          <button onclick="setPreset(1, 0, 0)">Red</button>
+          <button onclick="setPreset(0, 1, 0)">Green</button>
+          <button onclick="setPreset(0, 0, 1)">Blue</button>
+          <button onclick="setPreset(1, 1, 1)">White</button>
+          <button onclick="setPreset(1, 1, 0)">Yellow</button>
+          <button onclick="setPreset(1, 0, 1)">Magenta</button>
+          <button onclick="setPreset(0, 1, 1)">Cyan</button>
+          <button onclick="setPreset(0, 0, 0)">None</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

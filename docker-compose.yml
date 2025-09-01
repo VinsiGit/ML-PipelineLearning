@@ -1,0 +1,35 @@
+services:
+  trainer:
+    build: ./app
+    container_name: color-adjust-trainer
+    command: python3 trainer.py
+    volumes:
+      - ./app/models:/models
+      - ./app/my_models.py:/my_models.py
+      - ./app/my_dataset.py:/my_dataset.py
+      - ./app/data:/data
+    environment:
+      - PYTHONUNBUFFERED=1
+      - NVIDIA_VISIBLE_DEVICES=all
+    gpus: all
+    restart: "no"
+
+  color-adjust-app:
+    build: ./app
+    container_name: color-adjust-app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./app/models:/models
+      - ./app/my_models.py:/my_models.py
+      - ./app/my_dataset.py:/my_dataset.py
+      - ./app/templates:/templates
+      - ./app/static:/static
+    devices:
+      - "/dev/video0:/dev/video0"
+      - "/dev/video1:/dev/video1"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - NVIDIA_VISIBLE_DEVICES=all
+    restart: unless-stopped
+    gpus: all
